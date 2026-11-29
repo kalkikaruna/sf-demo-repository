@@ -1,0 +1,40 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Authenticate Salesforce Org') {
+            steps {
+                withCredentials([string(credentialsId: 'sf-auth-url', variable: 'SF_AUTH_URL')]) {
+                    bat '''
+                        echo %SF_AUTH_URL% > auth_url.txt
+                        sf org login sfdx-url --sfdx-url-file auth_url.txt --alias DevOrg
+                    '''
+                }
+            }
+        }
+
+        stage('Validate Metadata') {
+            steps {
+                bat 'sf project deploy start --source-dir force-app --target-org DevOrg --dry-run'
+            }
+        }
+
+        stage('Deploy Metadata') {
+            steps {
+                bat 'sf project deploy start --source-dir force-app --target-org DevOrg'
+            }
+        }
+    }
+
+    post {
+        always {
+            bat 'if exist auth_url.txt del auth_url.txt'
+        }
+        success {
+            echo 'Salesforce CI/CD pipeline succeeded.'
+        }
+        failure {
+            echo 'Salesforce CI/CD pipeline failed. Check console output.'
+        }
+    }
+}
