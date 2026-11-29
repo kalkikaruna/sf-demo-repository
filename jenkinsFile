@@ -14,16 +14,17 @@ pipeline {
         }
 
         stage('Validate Metadata') {
-    steps {
-        bat 'sf project deploy start --source-dir force-app --target-org devOrg --dry-run --test-level RunLocalTests'
-    }
-}
+            steps {
+                bat 'sf project deploy start --source-dir force-app --target-org devOrg --dry-run --test-level RunLocalTests'
+            }
+        }
 
-       stage('Deploy Metadata') {
-    steps {
-        bat 'sf project deploy start --source-dir force-app --target-org devOrg --test-level RunLocalTests'
+        stage('Deploy Metadata') {
+            steps {
+                bat 'sf project deploy start --source-dir force-app --target-org devOrg --test-level RunLocalTests'
+            }
+        }
     }
-}
 
     post {
         always {
@@ -36,4 +37,4 @@ pipeline {
             echo 'Salesforce CI/CD pipeline failed. Check console output.'
         }
     }
-}}
+}
