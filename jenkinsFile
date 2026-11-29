@@ -7,7 +7,7 @@ pipeline {
                 withCredentials([string(credentialsId: 'sf-auth-url', variable: 'SF_AUTH_URL')]) {
                     bat '''
                         echo %SF_AUTH_URL% > auth_url.txt
-                        sf org login sfdx-url --sfdx-url-file auth_url.txt --alias DevOrg
+                        sf org login sfdx-url --sfdx-url-file auth_url.txt --alias devOrg
                     '''
                 }
             }
@@ -15,13 +15,13 @@ pipeline {
 
         stage('Validate Metadata') {
             steps {
-                bat 'sf project deploy start --source-dir force-app --target-org DevOrg --dry-run'
+                bat 'sf project deploy start --source-dir force-app --target-org devOrg --dry-run'
             }
         }
 
         stage('Deploy Metadata') {
             steps {
-                bat 'sf project deploy start --source-dir force-app --target-org DevOrg'
+                bat 'sf project deploy start --source-dir force-app --target-org devOrg'
             }
         }
     }
