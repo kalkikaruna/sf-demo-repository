@@ -2,6 +2,18 @@ pipeline {
     agent any
 
     stages {
+        stage('Install Node Dependencies') {
+            steps {
+                bat 'npm install'
+            }
+        }
+
+        stage('Run LWC Jest Tests') {
+            steps {
+                bat 'npm run test:unit'
+            }
+        }
+
         stage('Authenticate Salesforce Org') {
             steps {
                 withCredentials([string(credentialsId: 'sf-auth-url', variable: 'SF_AUTH_URL')]) {
@@ -34,7 +46,7 @@ pipeline {
             echo 'Salesforce CI/CD pipeline succeeded.'
         }
         failure {
-            echo 'Salesforce CI/CD pipeline failed. Check console output.'
+            echo 'Salesforce CI/CD pipeline failed. Check console output for Jest or Salesforce errors.'
         }
     }
 }

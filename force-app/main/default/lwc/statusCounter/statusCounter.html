@@ -1,0 +1,19 @@
+<template>
+    <lightning-card title="Deployment Readiness Counter" icon-name="standard:task">
+        <div class="slds-p-around_medium">
+            <p class="count-display">Tasks Completed: {count}</p>
+            <div class="slds-m-top_small">
+                <lightning-button
+                    label="Add Task"
+                    variant="brand"
+                    onclick={handleIncrement}>
+                </lightning-button>
+                <lightning-button
+                    label="Reset"
+                    class="slds-m-left_x-small"
+                    onclick={handleReset}>
+                </lightning-button>
+            </div>
+        </div>
+    </lightning-card>
+</template>
