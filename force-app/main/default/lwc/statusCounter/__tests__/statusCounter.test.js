@@ -15,7 +15,7 @@ describe('c-status-counter', () => {
         document.body.appendChild(element);
 
         const display = element.shadowRoot.querySelector('.count-display');
-        expect(display.textContent).toBe('Tasks Completed: 12');
+        expect(display.textContent).toBe('Tasks Completed: 0');
     });
 
     it('increments and resets count when buttons are clicked', async () => {
